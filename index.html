@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RSA暗号の鍵生成・暗号化・復号をブラウザで体験できる学習用ツール">
+<title>RSA CRYPT | RSA暗号研究所</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#19283d;--line:#2b3c54;--text:#edf4ff;--muted:#a8b7cb;--accent:#5b9cff;--green:#53d6a1;--danger:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172c49 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line);background:#0b1220d9;backdrop-filter:blur(10px);position:sticky;top:0;z-index:2}
+.nav{max-width:1050px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.12em}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--green);border:1px solid #28694f;border-radius:99px;padding:3px 10px}
+main{max-width:1050px;margin:0 auto;padding:48px 22px 70px}.hero{margin-bottom:30px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}.wide{grid-column:1/-1}.card h2{font-size:19px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}textarea,input,select{width:100%;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 ui-monospace,Consolas,monospace;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5b9cff22}textarea{resize:vertical;min-height:105px;overflow-wrap:anywhere}
+button,.filelabel{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--accent);color:#071426;transition:.15s}button:hover,.filelabel:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#49252d;color:#ffdce0;border:1px solid #713b45}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.full{width:100%;margin-top:12px}
+.status{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--muted)}.status.ok{color:var(--green);border-color:#28694f}.status.err{color:var(--danger);border-color:#713b45}
+.note{font-size:12px;color:var(--muted);margin-top:13px}.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#18304d;color:#b9d6ff;font-size:11px}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px;font-size:12px}
+@media(max-width:720px){main{padding:32px 14px 50px}.grid,.keygrid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:17px}.nav{padding:12px 15px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">RSA <span>CRYPT</span></div><div class="tag">BROWSER CRYPTO LAB</div></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">PUBLIC KEY CRYPTOGRAPHY</div>
+<h1>RSA暗号研究所</h1>
+<p>鍵を生成し、文章を暗号化して、秘密鍵で復号する。RSA暗号の基本をブラウザ上で体験できます。</p>
+</section>
+<div class="grid">
+<section class="card wide">
+<h2>01 / 鍵ペアを生成</h2><p class="sub">公開鍵は暗号化に、秘密鍵は復号に使用します。</p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<label for="bits" style="margin:0">鍵の長さ</label><select id="bits" style="width:auto"><option value="2048">2048 bit（推奨）</option><option value="4096">4096 bit（生成に時間がかかります）</option></select>
+<button id="generate">🔑 鍵を生成</button>
+</div>
+<div class="keygrid">
+<div><label for="pubkey">公開鍵（共有可能）</label><textarea id="pubkey" readonly placeholder="公開鍵がここに表示されます"></textarea><button class="secondary full" data-copy="pubkey">公開鍵をコピー</button><button class="secondary full" id="downloadPub">公開鍵を保存</button></div>
+<div><label for="privkey">秘密鍵（大切に保管）</label><textarea id="privkey" readonly placeholder="秘密鍵がここに表示されます"></textarea><button class="secondary full" data-copy="privkey">秘密鍵をコピー</button><button class="secondary full" id="downloadPriv">秘密鍵を保存</button></div>
+</div>
+<div class="note">鍵はこのページ内で生成されます。ページを閉じるとメモリ上の鍵は失われるため、必要なら安全な場所に保存してください。</div>
+</section>
+<section class="card">
+<h2>02 / 文章を暗号化</h2><p class="sub">公開鍵を使ってメッセージを暗号文に変換します。</p>
+<label for="plain">元の文章</label><textarea id="plain" placeholder="暗号化したい文章を入力"></textarea>
+<label for="encryptKey">暗号化に使う公開鍵（空欄なら生成した鍵）</label><textarea id="encryptKey" placeholder="-----BEGIN PUBLIC KEY-----&#10;..."></textarea>
+<div class="actions"><button id="encrypt">🔒 暗号化する</button><button class="secondary" id="useGeneratedPub">生成した公開鍵を使う</button></div>
+<label for="cipher">暗号文（Base64）</label><textarea id="cipher" placeholder="暗号化結果がここに表示されます"></textarea>
+<button class="secondary full" data-copy="cipher">暗号文をコピー</button>
+</section>
+<section class="card">
+<h2>03 / 暗号文を復号</h2><p class="sub">対応する秘密鍵で暗号文を元の文章に戻します。</p>
+<label for="decryptKey">復号に使う秘密鍵（空欄なら生成した鍵）</label><textarea id="decryptKey" placeholder="-----BEGIN PRIVATE KEY-----&#10;..."></textarea>
+<div class="actions"><button id="decrypt">🔓 復号する</button><button class="secondary" id="useGeneratedPriv">生成した秘密鍵を使う</button></div>
+<label for="result">復号された文章</label><textarea id="result" readonly placeholder="復号結果がここに表示されます"></textarea>
+</section>
+<section class="card wide">
+<h2>RSA暗号のしくみ</h2>
+<p class="sub">RSAは公開鍵暗号方式のひとつです。</p>
+<div class="keygrid">
+<div><span class="pill">暗号化</span><p>送信者は受信者の<strong>公開鍵</strong>を使ってメッセージを暗号化します。公開鍵は他人に渡してもかまいません。</p></div>
+<div><span class="pill">復号</span><p>受信者は対応する<strong>秘密鍵</strong>を使って暗号文を復号します。秘密鍵は他人に見せないでください。</p></div>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">準備完了。最初に鍵ペアを生成するか、既存の鍵を貼り付けてください。</div>
+</section>
+</div>
+<p class="note">重要：このページは学習・実験用です。RSA-OAEP（SHA-256）をWeb Crypto APIで実行します。RSA-OAEPには1回で暗号化できるデータ量の上限があるため、このツールは長文を複数ブロックに分割します。実運用では長文を直接RSAで暗号化せず、AES-GCMなどの共通鍵暗号と組み合わせるハイブリッド暗号方式を利用してください。秘密鍵ファイルの取り扱いには十分注意してください。</p>
+</main>
+<footer>RSA CRYPT · Educational tool · 暗号処理はブラウザ内で実行されます</footer>
+<script>
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ let generatedPair=null;
+ const enc=new TextEncoder();
+ const dec=new TextDecoder('utf-8',{fatal:true});
+ const status=(message,type='')=>{$('status').textContent=message;$('status').className='status '+type;};
+ const toB64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(s);};
+ const fromB64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+ const toPem=(buf,label)=>{const b=toB64(new Uint8Array(buf));return `-----BEGIN ${label}-----\n${b.match(/.{1,64}/g).join('\n')}\n-----END ${label}-----`;};
+ const fromPem=(pem,label)=>{const re=new RegExp(`-----BEGIN ${label}-----([\\s\\S]*?)-----END ${label}-----`);const m=pem.trim().match(re);if(!m)throw new Error('鍵のPEM形式が正しくありません。');return fromB64(m[1]);};
+ const importPublic=async pem=>crypto.subtle.importKey('spki',fromPem(pem,'PUBLIC KEY'),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const importPrivate=async pem=>crypto.subtle.importKey('pkcs8',fromPem(pem,'PRIVATE KEY'),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ const download=(name,text)=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+ const getPub=async()=>{const p=$('encryptKey').value.trim();if(p)return importPublic(p);if(generatedPair)return generatedPair.publicKey;throw new Error('公開鍵を入力するか、先に鍵を生成してください。');};
+ const getPriv=async()=>{const p=$('decryptKey').value.trim();if(p)return importPrivate(p);if(generatedPair)return generatedPair.privateKey;throw new Error('秘密鍵を入力するか、先に鍵を生成してください。');};
+ $('generate').addEventListener('click',async()=>{
+  const btn=$('generate');btn.disabled=true;btn.textContent='生成中…';status('暗号学的に安全な乱数を使って鍵を生成しています。');
+  try{
+   if(!window.isSecureContext||!crypto.subtle)throw new Error('Web Crypto APIが使えません。HTTPSまたはlocalhostで開いてください。');
+   const bits=Number($('bits').value);
+   generatedPair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:bits,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+   const [pub,priv]=await Promise.all([crypto.subtle.exportKey('spki',generatedPair.publicKey),crypto.subtle.exportKey('pkcs8',generatedPair.privateKey)]);
+   $('pubkey').value=toPem(pub,'PUBLIC KEY');$('privkey').value=toPem(priv,'PRIVATE KEY');
+   $('encryptKey').value='';$('decryptKey').value='';
+   status(`${bits} bitのRSA鍵ペアを生成しました。公開鍵で暗号化し、秘密鍵で復号できます。`,'ok');
+  }catch(e){generatedPair=null;status('鍵生成エラー：'+e.message,'err');}
+  finally{btn.disabled=false;btn.textContent='🔑 鍵を生成';}
+ });
+ $('encrypt').addEventListener('click',async()=>{
+  const btn=$('encrypt');btn.disabled=true;
+  try{
+   if(!crypto.subtle)throw new Error('Web Crypto APIが利用できません。');
+   const text=$('plain').value;if(!text)throw new Error('暗号化する文章を入力してください。');
+   const key=await getPub(),bytes=enc.encode(text);
+   // RSA-OAEP SHA-256 maximum for a 2048-bit key is 190 bytes.
+   const max=Math.floor((key.algorithm.modulusLength/8)-2*32-2);
+   const blocks=[];
+   for(let i=0;i<bytes.length;i+=max){
+    blocks.push(new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},key,bytes.slice(i,i+max))));
+   }
+   const output=new Uint8Array(blocks.reduce((n,b)=>n+b.length,0));let pos=0;
+   for(const b of blocks){output.set(b,pos);pos+=b.length;}
+   $('cipher').value=toB64(output);$('result').value='';
+   status(`暗号化に成功しました（${blocks.length}ブロック）。暗号文を相手に送り、対応する秘密鍵で復号してください。`,'ok');
+  }catch(e){status('暗号化エラー：'+e.message,'err');}
+  finally{btn.disabled=false;}
+ });
+ $('decrypt').addEventListener('click',async()=>{
+  const btn=$('decrypt');btn.disabled=true;
+  try{
+   if(!crypto.subtle)throw new Error('Web Crypto APIが利用できません。');
+   const raw=fromB64($('cipher').value);if(!raw.length)throw new Error('暗号文を入力してください。');
+   const key=await getPriv(),blockSize=key.algorithm.modulusLength/8;
+   if(raw.length%blockSize!==0)throw new Error('暗号文の長さが鍵と一致しません。');
+   const blocks=[];
+   for(let i=0;i<raw.length;i+=blockSize){
+    blocks.push(new Uint8Array(await crypto.subtle.decrypt({name:'RSA-OAEP'},key,raw.slice(i,i+blockSize))));
+   }
+   const output=new Uint8Array(blocks.reduce((n,b)=>n+b.length,0));let pos=0;
+   for(const b of blocks){output.set(b,pos);pos+=b.length;}
+   $('result').value=dec.decode(output);status('復号に成功しました。元の文章に戻りました。','ok');
+  }catch(e){$('result').value='';status('復号エラー：鍵または暗号文を確認してください。'+(e.message?' ('+e.message+')':''),'err');}
+  finally{btn.disabled=false;}
+ });
+ $('useGeneratedPub').addEventListener('click',()=>{if(!generatedPair){status('先に鍵を生成してください。','err');return;}$('encryptKey').value='';status('このページで生成した公開鍵を使用します。','ok');});
+ $('useGeneratedPriv').addEventListener('click',()=>{if(!generatedPair){status('先に鍵を生成してください。','err');return;}$('decryptKey').value='';status('このページで生成した秘密鍵を使用します。','ok');});
+ document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const value=$(btn.dataset.copy).value;if(!value){status('コピーする内容がありません。','err');return;}
+  try{await navigator.clipboard.writeText(value);status('クリップボードにコピーしました。','ok');}
+  catch{const el=$(btn.dataset.copy);el.focus();el.select();status('テキストを選択しました。Ctrl+Cでコピーしてください。');}
+ }));
+ $('downloadPub').addEventListener('click',()=>{if(!$('pubkey').value){status('先に鍵を生成してください。','err');return;}download('rsa-public-key.pem',$('pubkey').value);});
+ $('downloadPriv').addEventListener('click',()=>{if(!$('privkey').value){status('先に鍵を生成してください。','err');return;}download('rsa-private-key.pem',$('privkey').value);});
+})();
+</script>
+</body>
+</html>
