@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="KRYPTOS HASH Laboratory：SHA-256などのハッシュ関数を体験する学習用ツール">
+<title>HASH Laboratory | KRYPTOS</title>
+<style>
+:root{color-scheme:dark;--bg:#050b14;--panel:#0c1726;--panel2:#102238;--line:#1d3851;--text:#eaf6ff;--muted:#91a9bd;--cyan:#00d8ff;--green:#65e2b3;--red:#ff8997}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12324c 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:3;background:#050b14df;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.16em}.brand a{color:var(--text);text-decoration:none}.brand span{color:var(--cyan)}.links{display:flex;gap:8px;flex-wrap:wrap}.links a{font-size:13px;color:var(--muted);padding:6px 10px;border:1px solid transparent;border-radius:8px;text-decoration:none}.links a:hover,.links a.active{color:var(--text);border-color:var(--line);background:var(--panel2)}
+main{max-width:1100px;margin:auto;padding:44px 20px 70px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:.2em;font-weight:800}.hero h1{font-size:clamp(32px,6vw,50px);margin:8px 0;line-height:1.15}.hero p{color:var(--muted);margin:0 0 28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{background:linear-gradient(145deg,var(--panel),#091522);border:1px solid var(--line);border-radius:16px;padding:21px;min-width:0}.wide{grid-column:1/-1}h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}textarea,input,select{width:100%;background:#050e19;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:14px/1.55 ui-monospace,Consolas,monospace}textarea{min-height:92px;resize:vertical;overflow-wrap:anywhere}textarea:focus,input:focus,select:focus{outline:2px solid #00d8ff44;border-color:var(--cyan)}button,.filebtn{border:0;border-radius:9px;padding:10px 14px;background:var(--cyan);color:#03121c;font-weight:800;cursor:pointer}button:hover,.filebtn:hover{filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.output{background:#050e19;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:74px;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Consolas,monospace;color:#bcefff}.meta{font-size:12px;color:var(--muted);margin-top:8px}.status{padding:11px 13px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:15px}.status.ok{color:var(--green);border-color:#28694f}.status.err{color:var(--red);border-color:#713b45}.info{font-size:12px;color:var(--muted);margin-top:12px}.foot{border-top:1px solid var(--line);text-align:center;color:#6e879b;padding:22px;font-size:11px}
+@media(max-width:700px){.nav{flex-wrap:wrap;padding:12px 14px}.links{width:100%;order:3}main{padding:32px 14px 50px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:17px}}
+</style></head><body>
+<header><div class="nav"><div class="brand"><a href="../index.html">KRYPTOS<span> /</span></a></div><nav class="links"><a href="../index.html">HOME</a><a href="../rsa/index.html">RSA</a><a class="active" href="./index.html">HASH</a></nav><span class="eyebrow">RESEARCH DIVISION 02</span></div></header>
+<main><section class="hero"><div class="eyebrow">HASH FUNCTION ANALYSIS</div><h1>HASH Laboratory</h1><p>文章やファイルからハッシュ値を生成し、データの特徴や変化を観察します。</p></section>
+<div class="grid">
+<section class="card wide"><h2>01 / TEXT HASH</h2><p class="sub">入力した文章からハッシュ値を生成します。</p>
+<label for="algorithm">ハッシュアルゴリズム</label><select id="algorithm"><option value="SHA-256">SHA-256（256 bit）</option><option value="SHA-384">SHA-384（384 bit）</option><option value="SHA-512">SHA-512（512 bit）</option><option value="SHA-1">SHA-1（160 bit・学習用／非推奨）</option></select>
+<label for="inputText">入力する文章</label><textarea id="inputText" placeholder="ハッシュ化したい文章を入力してください"></textarea>
+<div class="actions"><button id="makeHash">ハッシュ値を生成</button><button class="secondary" id="clearText">クリア</button></div>
+<label>ハッシュ値</label><div class="output" id="hashOutput" aria-live="polite">ここにハッシュ値が表示されます。</div><div class="meta" id="hashMeta">出力サイズ：—</div>
+<div class="actions"><button class="secondary" id="copyHash">ハッシュ値をコピー</button></div></section>
+<section class="card"><h2>02 / FILE HASH</h2><p class="sub">ファイルの内容からハッシュ値を計算します。ファイルはサーバーに送信されません。</p>
+<label for="fileInput">ファイルを選択</label><input type="file" id="fileInput">
+<label for="fileAlgorithm">アルゴリズム</label><select id="fileAlgorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option><option>SHA-1</option></select>
+<div class="actions"><button id="makeFileHash">ファイルのハッシュを計算</button></div><div class="output" id="fileOutput">計算結果がここに表示されます。</div><div class="meta" id="fileMeta">ファイル情報：—</div><div class="actions"><button class="secondary" id="copyFileHash">コピー</button></div></section>
+<section class="card"><h2>03 / HASH COMPARISON</h2><p class="sub">2つのハッシュ値が一致するか比較します。</p>
+<label for="hashA">ハッシュ値 A</label><textarea id="hashA" placeholder="1つ目のハッシュ値"></textarea>
+<label for="hashB">ハッシュ値 B</label><textarea id="hashB" placeholder="2つ目のハッシュ値"></textarea>
+<div class="actions"><button id="compare">比較する</button><button class="secondary" id="useGenerated">生成結果をAに入れる</button></div><div class="status" id="compareResult" aria-live="polite">比較結果はここに表示されます。</div></section>
+<section class="card"><h2>04 / AVALANCHE EFFECT</h2><p class="sub">入力を少し変えると、ハッシュ値が大きく変化する性質を観察します。</p>
+<label for="avalancheA">元の文章</label><textarea id="avalancheA" placeholder="例：Hello"></textarea>
+<label for="avalancheB">変更した文章</label><textarea id="avalancheB" placeholder="例：hello"></textarea>
+<div class="actions"><button id="runAvalanche">変化を確認</button></div><div class="status" id="avalancheResult" aria-live="polite">2つの文章を入力してください。</div></section>
+<section class="card wide"><h2>HASH FUNCTION / 基礎知識</h2>
+<p class="sub">ハッシュ関数は、任意の長さのデータから、一定長のハッシュ値（ダイジェスト）を計算する関数です。</p>
+<div class="grid" style="gap:12px"><div><strong>一方向性</strong><p class="info">ハッシュ値から元データを復元することは、適切な暗号学的ハッシュ関数では現実的に困難です。</p></div><div><strong>決定性</strong><p class="info">同じ入力と同じアルゴリズムなら、常に同じハッシュ値になります。</p></div><div><strong>固定長</strong><p class="info">SHA-256は入力サイズにかかわらず256 bitの値を出力します。</p></div><div><strong>雪崩効果</strong><p class="info">入力が少し変わると、出力の多くのビットが変化します。</p></div></div>
+<div class="status">注意：ハッシュ化は暗号化とは異なり、元データを復号する機能はありません。SHA-1は現在、衝突耐性に問題があるため安全用途には使用しないでください。パスワード保存には単純なSHA-256ではなく、Argon2id・scrypt・bcrypt・PBKDF2などの専用方式が必要です。</div></section>
+</div><div class="status" id="globalStatus" role="status" aria-live="polite">準備完了。HTTPS環境で使用してください。</div>
+</main><footer class="foot">KRYPTOS · HASH Laboratory · 学習・実験用ツール</footer>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);let lastHash='';
+const hex=buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+const digest=async(algorithm,value)=>{if(!crypto.subtle)throw new Error('Web Crypto APIを利用できません。HTTPSで開いてください。');return hex(await crypto.subtle.digest(algorithm,value));};
+const bytes=s=>new TextEncoder().encode(s);
+const status=(id,msg,kind='')=>{$(id).textContent=msg;$(id).className='status '+kind;};
+const copy=async value=>{if(!value)throw new Error('コピーする値がありません。');await navigator.clipboard.writeText(value);};
+$('makeHash').addEventListener('click',async()=>{try{const value=$('inputText').value;if(!value)throw new Error('文章を入力してください。');const alg=$('algorithm').value;lastHash=await digest(alg,bytes(value));$('hashOutput').textContent=lastHash;$('hashMeta').textContent=`${alg} · ${lastHash.length*4} bit · UTF-8 ${bytes(value).length} byte`;$('hashA').value=lastHash;status('globalStatus','ハッシュ値を生成しました。','ok');}catch(e){status('globalStatus',e.message,'err');}});
+$('clearText').addEventListener('click',()=>{$('inputText').value='';$('hashOutput').textContent='ここにハッシュ値が表示されます。';$('hashMeta').textContent='出力サイズ：—';lastHash='';});
+$('copyHash').addEventListener('click',async()=>{try{await copy(lastHash);status('globalStatus','ハッシュ値をコピーしました。','ok');}catch(e){status('globalStatus',e.message,'err');}});
+$('makeFileHash').addEventListener('click',async()=>{try{const f=$('fileInput').files[0];if(!f)throw new Error('ファイルを選択してください。');const h=await digest($('fileAlgorithm').value,await f.arrayBuffer());$('fileOutput').textContent=h;$('fileMeta').textContent=`${f.name} · ${f.size.toLocaleString()} byte · ${$('fileAlgorithm').value}`;$('hashB').value=h;status('globalStatus','ファイルのハッシュ値を生成しました。ファイルは端末内で処理されました。','ok');}catch(e){status('globalStatus',e.message,'err');}});
+$('copyFileHash').addEventListener('click',async()=>{try{await copy($('fileOutput').textContent.includes('表示')?'':$('fileOutput').textContent);status('globalStatus','ファイルのハッシュ値をコピーしました。','ok');}catch(e){status('globalStatus',e.message,'err');}});
+$('compare').addEventListener('click',()=>{const a=$('hashA').value.trim().toLowerCase(),b=$('hashB').value.trim().toLowerCase();if(!a||!b){status('compareResult','2つのハッシュ値を入力してください。','err');return;}status('compareResult',a===b?'一致しました。同じハッシュ値です。':'一致しません。異なる値です。',a===b?'ok':'err');});
+$('useGenerated').addEventListener('click',()=>{if(!lastHash){status('compareResult','先に文章のハッシュ値を生成してください。','err');return;}$('hashA').value=lastHash;});
+$('runAvalanche').addEventListener('click',async()=>{try{const a=$('avalancheA').value,b=$('avalancheB').value;if(!a||!b)throw new Error('2つの文章を入力してください。');const [ha,hb]=await Promise.all([digest('SHA-256',bytes(a)),digest('SHA-256',bytes(b))]);let bits=0;for(let i=0;i<ha.length;i++)bits+=(parseInt(ha[i],16)^parseInt(hb[i],16)).toString(2).replace(/0/g,'').length;const pct=(bits/256*100).toFixed(1);status('avalancheResult',`SHA-256 A: ${ha}\nSHA-256 B: ${hb}\n\n異なるビット数：${bits} / 256（${pct}%）`, 'ok');}catch(e){status('avalancheResult',e.message,'err');}});
+})();
+</script></body></html>
