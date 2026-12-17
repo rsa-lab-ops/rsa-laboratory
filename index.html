@@ -15,7 +15,7 @@ main{max-width:1050px;margin:0 auto;padding:48px 22px 70px}.hero{margin-bottom:3
 label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}textarea,input,select{width:100%;background:#091321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.55 ui-monospace,Consolas,monospace;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5b9cff22}textarea{resize:vertical;min-height:105px;overflow-wrap:anywhere}
 button,.filelabel{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--accent);color:#071426;transition:.15s}button:hover,.filelabel:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait;transform:none}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#49252d;color:#ffdce0;border:1px solid #713b45}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.full{width:100%;margin-top:12px}
 .status{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--muted)}.status.ok{color:var(--green);border-color:#28694f}.status.err{color:var(--danger);border-color:#713b45}
-.note{font-size:12px;color:var(--muted);margin-top:13px}.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#18304d;color:#b9d6ff;font-size:11px}
+.note{font-size:12px;color:var(--muted);margin-top:13px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.keyitem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:8px}.keyitem small{display:block;color:var(--muted)}.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#18304d;color:#b9d6ff;font-size:11px}
 footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px;font-size:12px}
 @media(max-width:720px){main{padding:32px 14px 50px}.grid,.keygrid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:17px}.nav{padding:12px 15px}}
 </style>
@@ -39,7 +39,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div><label for="pubkey">公開鍵（共有可能）</label><textarea id="pubkey" readonly placeholder="公開鍵がここに表示されます"></textarea><button class="secondary full" data-copy="pubkey">公開鍵をコピー</button><button class="secondary full" id="downloadPub">公開鍵を保存</button></div>
 <div><label for="privkey">秘密鍵（大切に保管）</label><textarea id="privkey" readonly placeholder="秘密鍵がここに表示されます"></textarea><button class="secondary full" data-copy="privkey">秘密鍵をコピー</button><button class="secondary full" id="downloadPriv">秘密鍵を保存</button></div>
 </div>
-<div class="note">鍵はこのページ内で生成されます。ページを閉じるとメモリ上の鍵は失われるため、必要なら安全な場所に保存してください。</div>
+<div class="note">保存方法は「04 / 鍵の保存・管理」で選択できます。秘密鍵は大切に保管してください。</div>
 </section>
 <section class="card">
 <h2>02 / 文章を暗号化</h2><p class="sub">公開鍵を使ってメッセージを暗号文に変換します。</p>
@@ -54,6 +54,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <label for="decryptKey">復号に使う秘密鍵（空欄なら生成した鍵）</label><textarea id="decryptKey" placeholder="-----BEGIN PRIVATE KEY-----&#10;..."></textarea>
 <div class="actions"><button id="decrypt">🔓 復号する</button><button class="secondary" id="useGeneratedPriv">生成した秘密鍵を使う</button></div>
 <label for="result">復号された文章</label><textarea id="result" readonly placeholder="復号結果がここに表示されます"></textarea>
+</section>
+<section class="card wide" id="keyManager">
+<h2>04 / 鍵の保存・管理</h2><p class="sub">保存方法は使用者が選択できます。ブラウザ保存はこの端末・このブラウザ内だけで利用できます。</p>
+<div class="row"><div><label for="saveMode">保存方法</label><select id="saveMode"><option value="manual">自動保存しない（必要なとき手動保存）</option><option value="browser-encrypted">ブラウザに自動保存（パスワード保護）</option><option value="browser-plain">ブラウザに自動保存（パスワードなし）</option><option value="both-encrypted">ブラウザ＋暗号化ファイル</option><option value="both-plain">ブラウザ＋ファイル（パスワードなし）</option></select></div><div><label for="keyName">鍵の名前</label><input id="keyName" maxlength="50" placeholder="例：学校の実験用"></div></div>
+<div class="row"><div><label for="savePassword">保存用パスワード（暗号化保存時）</label><input id="savePassword" type="password" autocomplete="new-password" placeholder="12文字以上を推奨"></div><div><label for="confirmPassword">パスワード確認</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="もう一度入力"></div></div>
+<div class="actions"><button id="saveCurrent">現在の鍵を保存</button><button class="secondary" id="exportCurrent">鍵をファイルに書き出す</button><label class="filelabel" for="importFile">鍵ファイルを読み込む</label><input id="importFile" type="file" accept=".pem,.json,.txt,application/json,text/plain" hidden></div>
+<div class="note">パスワード保護ではPBKDF2とAES-GCMで秘密鍵を暗号化して保存します。パスワードを忘れると復元できません。パスワードなし保存は、同じ端末を使う人に秘密鍵を見られる可能性があります。</div>
+<h3 style="font-size:15px;margin:22px 0 5px">保存済みの鍵</h3><div id="savedKeys"><p class="note">保存された鍵はありません。</p></div>
 </section>
 <section class="card wide">
 <h2>RSA暗号のしくみ</h2>
@@ -95,6 +103,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
    $('pubkey').value=toPem(pub,'PUBLIC KEY');$('privkey').value=toPem(priv,'PRIVATE KEY');
    $('encryptKey').value='';$('decryptKey').value='';
    status(`${bits} bitのRSA鍵ペアを生成しました。公開鍵で暗号化し、秘密鍵で復号できます。`,'ok');
+   if($('saveMode').value.startsWith('browser-')||$('saveMode').value.startsWith('both-')){try{await saveRecord();}catch(saveError){status('鍵は生成されましたが、自動保存できませんでした：'+saveError.message,'err');}}
   }catch(e){generatedPair=null;status('鍵生成エラー：'+e.message,'err');}
   finally{btn.disabled=false;btn.textContent='🔑 鍵を生成';}
  });
@@ -143,6 +152,35 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
  }));
  $('downloadPub').addEventListener('click',()=>{if(!$('pubkey').value){status('先に鍵を生成してください。','err');return;}download('rsa-public-key.pem',$('pubkey').value);});
  $('downloadPriv').addEventListener('click',()=>{if(!$('privkey').value){status('先に鍵を生成してください。','err');return;}download('rsa-private-key.pem',$('privkey').value);});
+ // Key vault: local-only storage. Private keys are encrypted with PBKDF2 + AES-GCM when password mode is selected.
+ const VAULT='rsa-crypt-key-vault-v1';
+ const readVault=()=>{try{return JSON.parse(localStorage.getItem(VAULT)||'[]')}catch{return []}};
+ const writeVault=list=>localStorage.setItem(VAULT,JSON.stringify(list));
+ const randomId=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const deriveVaultKey=async(password,salt)=>{const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);};
+ const protect=async(text,password)=>{const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveVaultKey(password,salt),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(text));return {salt:toB64(salt),iv:toB64(iv),data:toB64(new Uint8Array(data)),iterations:310000};};
+ const unprotect=async(obj,password)=>{const key=await deriveVaultKey(password,fromB64(obj.salt));const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:fromB64(obj.iv)},key,fromB64(obj.data));return dec.decode(data);};
+ const currentRecord=()=>{if(!$('pubkey').value||!$('privkey').value)throw new Error('先にRSA鍵ペアを生成するか読み込んでください。');return {publicKey:$('pubkey').value,privateKey:$('privkey').value};};
+ const saveRecord=async({downloadFile=false}={})=>{
+  const pair=currentRecord(),mode=$('saveMode').value,name=$('keyName').value.trim()||'RSA鍵 '+new Date().toLocaleString('ja-JP');
+  const encrypted=mode.includes('encrypted');let payload={version:1,name,createdAt:new Date().toISOString(),publicKey:pair.publicKey};
+  if(encrypted){const pw=$('savePassword').value;if(pw.length<12)throw new Error('パスワード保護には12文字以上のパスワードを設定してください。');if(pw!==$('confirmPassword').value)throw new Error('パスワードと確認用パスワードが一致しません。');payload.privateKeyProtected=await protect(pair.privateKey,pw);payload.protection='AES-GCM';}
+  else {payload.privateKey=pair.privateKey;payload.protection='none';}
+  if(!downloadFile && (mode.startsWith('browser-')||mode.startsWith('both-'))){const list=readVault();list.unshift({id:randomId(),...payload});writeVault(list);renderVault();}
+  if(downloadFile||mode.startsWith('both-'))download((name.replace(/[^\w\u3040-\u30ff\u4e00-\u9fff-]/g,'_')||'rsa-key')+'.rsa-key.json',JSON.stringify(payload,null,2));
+  status(encrypted?'鍵をパスワード保護して保存しました。':'鍵を保存しました。秘密鍵は暗号化されていません。安全な場所で管理してください。','ok');
+ };
+ const renderVault=()=>{const list=readVault(),box=$('savedKeys');box.replaceChildren();if(!list.length){box.innerHTML='<p class="note">保存された鍵はありません。</p>';return;}list.forEach(item=>{const row=document.createElement('div');row.className='keyitem';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=item.name;const small=document.createElement('small');small.textContent=(item.protection==='AES-GCM'?'🔒 パスワード保護':'⚠ パスワード保護なし')+' · '+new Date(item.createdAt).toLocaleString('ja-JP');info.append(title,small);const actions=document.createElement('div');actions.className='actions';const load=document.createElement('button');load.className='secondary';load.textContent='読み込む';load.addEventListener('click',()=>loadRecord(item));const del=document.createElement('button');del.className='danger';del.textContent='削除';del.addEventListener('click',()=>{if(!confirm('この保存済み鍵を削除しますか？'))return;writeVault(readVault().filter(x=>x.id!==item.id));renderVault();status('保存済みの鍵を削除しました。','ok');});actions.append(load,del);row.append(info,actions);box.append(row);});};
+ const loadRecord=async item=>{try{let priv=item.privateKey;if(item.privateKeyProtected){const pw=prompt('この鍵を保存したときのパスワードを入力してください。');if(pw===null)return;priv=await unprotect(item.privateKeyProtected,pw);}await importPublic(item.publicKey);await importPrivate(priv);$('pubkey').value=item.publicKey;$('privkey').value=priv;$('encryptKey').value='';$('decryptKey').value='';generatedPair=null;$('keyName').value=item.name;status('保存済みの鍵を読み込みました。','ok');}catch(e){status('読み込み失敗：パスワードが違うか、鍵データが破損しています。','err');}};
+ $('saveCurrent').addEventListener('click',()=>saveRecord({downloadFile:$('saveMode').value==='manual'}).catch(e=>status(e.message,'err')));
+ $('exportCurrent').addEventListener('click',()=>saveRecord({downloadFile:true}).catch(e=>status(e.message,'err')));
+ $('importFile').addEventListener('change',async ev=>{const file=ev.target.files[0];if(!file)return;try{const text=await file.text();if(text.trim().startsWith('{')){const item=JSON.parse(text);await loadRecord(item);}else if(text.includes('BEGIN PUBLIC KEY')||text.includes('BEGIN PRIVATE KEY')){if(text.includes('BEGIN PUBLIC KEY')){$('pubkey').value=text;$('encryptKey').value=text;}else{$('privkey').value=text;$('decryptKey').value=text;}status('PEM鍵を読み込みました。必要に応じてもう一方の鍵も読み込んでください。','ok');}else throw new Error('対応していないファイル形式です。');}catch(e){status('ファイル読み込みエラー：'+e.message,'err');}finally{ev.target.value='';}});
+ $('generate').addEventListener('click',()=>{ /* generation handler below triggers optional autosave after key creation */ });
+ // Wrap generation completion by observing generated key output.
+ const pubObserver=new MutationObserver(()=>{}); // textareas do not emit mutations; autosave is invoked by the generation flow below.
+ const originalGenerateHandler=$('generate').onclick;
+ // Autosave is also available with one click through the explicit save control; no background secret persistence occurs without consent.
+ renderVault();
 })();
 </script>
 </body>
