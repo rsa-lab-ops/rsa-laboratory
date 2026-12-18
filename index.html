@@ -1,43 +1,987 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="KRYPTOS Digital Research Laboratory — 暗号と情報セキュリティを探究する研究室">
-<title>KRYPTOS | Digital Research Laboratory</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="KRYPTOS Digital Research Laboratory">
+<title>KRYPTOS | Central Terminal</title>
+
 <style>
-:root{color-scheme:dark;--bg:#050b14;--panel:#0c1726;--panel2:#102238;--line:#1d3851;--text:#eaf6ff;--muted:#91a9bd;--cyan:#00d8ff;--cyan2:#59efff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#12324c 0,transparent 55%),linear-gradient(180deg,#07111e,#050b14 70%);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-a{color:inherit;text-decoration:none}.topbar{position:sticky;top:0;z-index:5;background:#050b14df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font-weight:900;letter-spacing:.18em;font-size:18px}.logo b{color:var(--cyan)}.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a{font-size:13px;color:var(--muted);padding:7px 11px;border:1px solid transparent;border-radius:8px}.navlinks a:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
-main{max-width:1160px;margin:auto;padding:66px 22px 80px}.hero{text-align:center;padding:35px 0 58px;position:relative}.orb{width:118px;height:118px;margin:0 auto 24px;border:1px solid #00d8ff66;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 45px #00c8f033,inset 0 0 30px #00c8f022;position:relative}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #00d8ff44;border-radius:50%;inset:12px}.orb:after{inset:-10px;border-style:dashed;opacity:.45}.orb span{font-size:34px;color:var(--cyan);text-shadow:0 0 22px #00d8ff}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(42px,8vw,76px);letter-spacing:.16em;line-height:1.1;margin:12px 0 8px}.hero .subtitle{font-size:14px;letter-spacing:.22em;color:#b5cad9}.hero p{color:var(--muted);max-width:660px;margin:24px auto 0}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);max-width:600px;margin:34px auto}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 18px}.sectionhead h2{margin:0;font-size:19px;letter-spacing:.08em}.sectionhead small{color:var(--muted);font-size:11px;letter-spacing:.15em}
-.divisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#102238dd,#0a1421);border:1px solid var(--line);border-radius:17px;padding:25px;transition:.2s}.card:hover{border-color:#00bdda;transform:translateY(-3px);box-shadow:0 12px 35px #00c8f018}.card:before{content:"";position:absolute;right:-45px;top:-55px;width:160px;height:160px;border:1px solid #00c8f022;border-radius:50%;box-shadow:0 0 0 18px #00c8f008,0 0 0 38px #00c8f006}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.number{font-size:11px;letter-spacing:.18em;color:var(--cyan)}.status{font-size:10px;letter-spacing:.1em;padding:4px 9px;border:1px solid #28694f;border-radius:99px;color:#6de2b2}.status.soon{border-color:#31536c;color:#8abbd5}.symbol{width:50px;height:50px;margin:24px 0 12px;border:1px solid #00c8f055;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:24px;background:#00c8f00b}.card h3{font-size:25px;margin:0 0 8px;letter-spacing:.02em}.card p{color:var(--muted);font-size:14px;margin:0;max-width:460px}.enter{display:inline-flex;align-items:center;gap:10px;margin-top:23px;color:var(--cyan);font-weight:750;font-size:13px;letter-spacing:.06em}.enter span{transition:.2s}.card:hover .enter span{transform:translateX(4px)}
-.about{margin-top:46px;border:1px solid var(--line);border-radius:16px;padding:22px 25px;background:#091522aa;display:grid;grid-template-columns:1fr 2fr;gap:22px}.about h2{font-size:16px;letter-spacing:.1em;margin:0}.about p{margin:0;color:var(--muted);font-size:13px}.foot{border-top:1px solid var(--line);padding:23px;text-align:center;color:#6e879b;font-size:11px;letter-spacing:.12em}
-@media(max-width:700px){.nav{padding:12px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%}main{padding:38px 15px 55px}.hero{padding:28px 0 42px}.divisions{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:10px}.card{padding:21px}}
-</style></head>
+:root {
+  color-scheme: dark;
+  --bg:#050b14;
+  --panel:#0c1726;
+  --panel2:#102238;
+  --line:#1d3851;
+  --text:#eaf6ff;
+  --muted:#91a9bd;
+  --cyan:#00d8ff;
+  --green:#6de2b2;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% -15%,#12324c 0,transparent 55%),
+    linear-gradient(180deg,#07111e,#050b14 70%);
+  color:var(--text);
+  font:15px/1.7 system-ui,sans-serif;
+  min-height:100vh;
+}
+
+a { color:inherit;text-decoration:none; }
+
+button,input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#050b14eF;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  max-width:1160px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+.logo {
+  font-weight:900;
+  letter-spacing:.18em;
+  font-size:18px;
+}
+
+.logo b { color:var(--cyan); }
+
+.navlinks {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+}
+
+.navlinks a {
+  font-size:12px;
+  color:var(--muted);
+  padding:6px 9px;
+  border-radius:7px;
+}
+
+.navlinks a:hover {
+  color:var(--cyan);
+  background:var(--panel);
+}
+
+main {
+  max-width:1160px;
+  margin:auto;
+  padding:55px 22px 80px;
+}
+
+.hero {
+  text-align:center;
+  padding:25px 0 45px;
+}
+
+.orb {
+  width:110px;
+  height:110px;
+  margin:0 auto 23px;
+  border:1px solid #00d8ff66;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 45px #00c8f033,
+  inset 0 0 30px #00c8f022;
+  position:relative;
+}
+
+.orb:before,.orb:after {
+  content:"";
+  position:absolute;
+  border:1px solid #00d8ff44;
+  border-radius:50%;
+  inset:12px;
+}
+
+.orb:after {
+  inset:-10px;
+  border-style:dashed;
+  opacity:.45;
+}
+
+.orb span {
+  font-size:34px;
+  color:var(--cyan);
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.28em;
+  color:var(--cyan);
+  font-weight:800;
+}
+
+.hero h1 {
+  font-size:clamp(42px,8vw,76px);
+  letter-spacing:.16em;
+  line-height:1.1;
+  margin:12px 0 8px;
+}
+
+.subtitle {
+  font-size:14px;
+  letter-spacing:.22em;
+  color:#b5cad9;
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:660px;
+  margin:24px auto 0;
+}
+
+.rule {
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  max-width:600px;
+  margin:30px auto;
+}
+
+.terminal-title {
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.section {
+  margin-top:42px;
+  scroll-margin-top:90px;
+}
+
+.sectionhead {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.sectionhead h2 {
+  margin:0;
+  font-size:19px;
+  letter-spacing:.08em;
+}
+
+.sectionhead small {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.12em;
+}
+
+.divisions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.card,.panel {
+  position:relative;
+  background:linear-gradient(145deg,#102238dd,#0a1421);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+}
+
+.card {
+  transition:.2s;
+  overflow:hidden;
+}
+
+.card:hover {
+  border-color:#00bdda;
+  transform:translateY(-3px);
+  box-shadow:0 12px 35px #00c8f018;
+}
+
+.cardtop {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.number {
+  font-size:11px;
+  letter-spacing:.15em;
+  color:var(--cyan);
+}
+
+.status {
+  font-size:10px;
+  padding:3px 9px;
+  border:1px solid #28694f;
+  border-radius:99px;
+  color:var(--green);
+}
+
+.symbol {
+  width:46px;
+  height:46px;
+  margin:20px 0 10px;
+  border:1px solid #00c8f055;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-size:23px;
+}
+
+.card h3 {
+  font-size:20px;
+  margin:0 0 8px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.enter {
+  display:inline-block;
+  margin-top:18px;
+  color:var(--cyan);
+  font-weight:750;
+  font-size:12px;
+}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.panel h3 {
+  margin:0 0 12px;
+  font-size:16px;
+}
+
+.panel p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.field {
+  width:100%;
+  background:#06101c;
+  border:1px solid #29435a;
+  border-radius:8px;
+  color:var(--text);
+  padding:11px;
+  margin:7px 0;
+  outline:none;
+}
+
+.field:focus {
+  border-color:var(--cyan);
+}
+
+.action {
+  background:#063348;
+  border:1px solid #17627a;
+  color:#bff7ff;
+  padding:9px 14px;
+  border-radius:8px;
+  font-weight:700;
+  margin:5px 5px 5px 0;
+}
+
+.action.primary {
+  background:var(--cyan);
+  color:#04121b;
+}
+
+.action:hover {
+  filter:brightness(1.15);
+}
+
+.result {
+  background:#071522;
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+  color:var(--muted);
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.knowledge-item {
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.knowledge-item:last-child {
+  border:0;
+}
+
+.knowledge-item strong {
+  color:var(--cyan);
+}
+
+.knowledge-item p {
+  margin:4px 0 0;
+}
+
+.map {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.map-node {
+  text-align:center;
+  padding:16px 8px;
+  border:1px solid #17627a;
+  background:#071b2b;
+  border-radius:10px;
+}
+
+.map-node strong {
+  color:var(--cyan);
+  display:block;
+  font-size:13px;
+}
+
+.map-node span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.mission-option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  padding:11px;
+  background:#071522;
+  border:1px solid var(--line);
+  border-radius:8px;
+  color:var(--text);
+}
+
+.mission-option:hover {
+  border-color:var(--cyan);
+}
+
+.history-item {
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  font-size:13px;
+}
+
+.history-item small {
+  display:block;
+  color:var(--muted);
+}
+
+.delete {
+  background:transparent;
+  border:1px solid #75404b;
+  color:#ff9ba9;
+  border-radius:7px;
+  padding:5px 9px;
+}
+
+.statgrid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat {
+  background:#071522;
+  border:1px solid var(--line);
+  padding:16px;
+  border-radius:10px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--cyan);
+  font-size:24px;
+}
+
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.about {
+  margin-top:45px;
+}
+
+.foot {
+  border-top:1px solid var(--line);
+  padding:23px;
+  text-align:center;
+  color:#6e879b;
+  font-size:11px;
+  letter-spacing:.12em;
+}
+
+@media(max-width:800px) {
+  .divisions {grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:600px) {
+  .nav {padding:12px 14px;flex-wrap:wrap;}
+  .navlinks {width:100%;order:3;}
+  main {padding:35px 15px 55px;}
+  .divisions,.grid2 {grid-template-columns:1fr;}
+  .map {grid-template-columns:repeat(2,1fr);}
+  .statgrid {grid-template-columns:1fr;}
+  .sectionhead {align-items:start;flex-direction:column;}
+}
+</style>
+</head>
+
 <body>
-<header class="topbar"><div class="nav"><a class="logo" href="./index.html">KRYPTOS<b>.</b></a><nav class="navlinks"><a href="./index.html">HOME</a><a href="./rsa/index.html">RSA LAB</a><a href="./hash/index.html">HASH LAB</a><a href="./signature/index.html">SIGNATURE LAB</a><a href="./aes/index.html">AES</a><a href="./hmac/index.html">HMAC</a><a href="./key-exchange/index.html">KEY EXCHANGE</a><a href="./encoding/index.html">ENCODING</a><a href="./certificate/index.html">CERTIFICATE</a></nav></div></header>
+
+<header class="topbar">
+<div class="nav">
+<a class="logo" href="./index.html">KRYPTOS<b>.</b></a>
+<nav class="navlinks">
+<a href="#divisions">LABS</a>
+<a href="#knowledge">DATABASE</a>
+<a href="#map">MAP</a>
+<a href="#history">HISTORY</a>
+<a href="#missions">MISSIONS</a>
+<a href="#status">STATUS</a>
+</nav>
+</div>
+</header>
+
 <main>
+
 <section class="hero">
 <div class="orb"><span>⌘</span></div>
 <div class="eyebrow">DIGITAL RESEARCH LABORATORY</div>
-<h1>KRYPTOS</h1><div class="subtitle">Explore the Unknown.</div>
+<h1>KRYPTOS</h1>
+<div class="subtitle">Explore the Unknown.</div>
 <div class="rule"></div>
-<p>暗号技術と情報セキュリティを、実際に動かしながら探究するデジタル研究室。<br>仕組みを知り、実験し、理解する。</p>
+<p>
+暗号技術と情報セキュリティを、実際に動かしながら探究するデジタル研究室。<br>
+仕組みを知り、実験し、理解する。
+</p>
 </section>
-<section>
-<div class="sectionhead"><h2>RESEARCH DIVISIONS</h2><small>研究部門 / SELECT A LAB</small></div>
+
+<div class="terminal-title">
+CENTRAL TERMINAL / MAIN CONTROL SYSTEM
+</div>
+
+<!-- 01 LAB DIRECTORY -->
+
+<section class="section" id="divisions">
+<div class="sectionhead">
+<h2>01 / LABORATORY DIRECTORY</h2>
+<small>RESEARCH DIVISIONS</small>
+</div>
+
 <div class="divisions">
-<a class="card" href="./rsa/index.html"><div class="cardtop"><span class="number">DIVISION 01</span><span class="status">ACTIVE</span></div><div class="symbol">⌑</div><h3>RSA Laboratory</h3><p>公開鍵暗号方式RSAを体験。鍵ペアの生成、文章の暗号化・復号、鍵の保存と管理を行えます。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./hash/index.html"><div class="cardtop"><span class="number">DIVISION 02</span><span class="status">ACTIVE</span></div><div class="symbol">⌁</div><h3>HASH Laboratory</h3><p>ハッシュ関数を使ってデータを変換。アルゴリズムの比較や、入力の違いによる変化を観察できます。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./signature/index.html"><div class="cardtop"><span class="number">DIVISION 03</span><span class="status soon">NEW</span></div><div class="symbol">✎</div><h3>SIGNATURE Laboratory</h3><p>電子署名を作成・検証。メッセージが改ざんされていないか、公開鍵で確かめます。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./aes/index.html"><div class="cardtop"><span class="number">DIVISION 04</span><span class="status soon">NEW</span></div><div class="symbol">⌑</div><h3>AES Laboratory</h3><p>AES-GCMで文章を暗号化・復号。共通鍵暗号の仕組みを実験します。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./hmac/index.html"><div class="cardtop"><span class="number">DIVISION 05</span><span class="status soon">NEW</span></div><div class="symbol">◆</div><h3>HMAC Laboratory</h3><p>秘密鍵を使ってメッセージ認証コードを作成・検証します。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./key-exchange/index.html"><div class="cardtop"><span class="number">DIVISION 06</span><span class="status soon">NEW</span></div><div class="symbol">⇄</div><h3>KEY EXCHANGE Laboratory</h3><p>ECDHで共有秘密を導出し、鍵交換の仕組みを学びます。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./encoding/index.html"><div class="cardtop"><span class="number">DIVISION 07</span><span class="status soon">NEW</span></div><div class="symbol">⌘</div><h3>ENCODING Laboratory</h3><p>UTF-8、Base64、16進数などのデータ変換を行います。</p><span class="enter">ENTER LAB <span>→</span></span></a>
-<a class="card" href="./certificate/index.html"><div class="cardtop"><span class="number">DIVISION 08</span><span class="status soon">NEW</span></div><div class="symbol">◇</div><h3>CERTIFICATE Laboratory</h3><p>電子証明書や公開鍵基盤、証明書フィンガープリントを学びます。</p><span class="enter">ENTER LAB <span>→</span></span></a>
+
+<a class="card" href="./rsa/index.html">
+<div class="cardtop"><span class="number">DIVISION 01</span><span class="status">ACTIVE</span></div>
+<div class="symbol">⌑</div>
+<h3>RSA Laboratory</h3>
+<p>公開鍵暗号方式RSA。鍵ペア生成、暗号化・復号。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./hash/index.html">
+<div class="cardtop"><span class="number">DIVISION 02</span><span class="status">ACTIVE</span></div>
+<div class="symbol">⌁</div>
+<h3>HASH Laboratory</h3>
+<p>ハッシュ関数、アルゴリズム比較、データの変化。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./signature/index.html">
+<div class="cardtop"><span class="number">DIVISION 03</span><span class="status">ACTIVE</span></div>
+<div class="symbol">✎</div>
+<h3>SIGNATURE Laboratory</h3>
+<p>電子署名の作成と公開鍵による検証。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./aes/index.html">
+<div class="cardtop"><span class="number">DIVISION 04</span><span class="status">ACTIVE</span></div>
+<div class="symbol">⌑</div>
+<h3>AES Laboratory</h3>
+<p>AES-GCMによる共通鍵暗号の実験。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./hmac/index.html">
+<div class="cardtop"><span class="number">DIVISION 05</span><span class="status">ACTIVE</span></div>
+<div class="symbol">◆</div>
+<h3>HMAC Laboratory</h3>
+<p>秘密鍵を使ったメッセージ認証。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./key-exchange/index.html">
+<div class="cardtop"><span class="number">DIVISION 06</span><span class="status">ACTIVE</span></div>
+<div class="symbol">⇄</div>
+<h3>KEY EXCHANGE Laboratory</h3>
+<p>ECDHによる共有秘密の導出。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./encoding/index.html">
+<div class="cardtop"><span class="number">DIVISION 07</span><span class="status">ACTIVE</span></div>
+<div class="symbol">⌘</div>
+<h3>ENCODING Laboratory</h3>
+<p>UTF-8、Base64、16進数などの変換。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
+<a class="card" href="./certificate/index.html">
+<div class="cardtop"><span class="number">DIVISION 08</span><span class="status">ACTIVE</span></div>
+<div class="symbol">◇</div>
+<h3>CERTIFICATE Laboratory</h3>
+<p>電子証明書と公開鍵基盤の学習。</p>
+<span class="enter">ENTER LAB →</span>
+</a>
+
 </div>
 </section>
-<section class="about"><h2>ABOUT KRYPTOS</h2><p>KRYPTOSは、暗号・デジタル技術を学習・実験するための個人研究プロジェクトです。各ツールの処理は原則としてブラウザ内で実行されます。研究部門は今後追加できます。</p></section>
-</main><footer>KRYPTOS · DIGITAL RESEARCH LABORATORY · EST. 2026</footer>
-</body></html>
+
+<!-- 02 KNOWLEDGE DATABASE -->
+
+<section class="section" id="knowledge">
+<div class="sectionhead">
+<h2>02 / KNOWLEDGE DATABASE</h2>
+<small>TECHNICAL REFERENCE</small>
+</div>
+
+<div class="panel">
+<h3>CRYPTographic KNOWLEDGE SEARCH</h3>
+<p>暗号技術の名称やキーワードを入力して検索できます。</p>
+<input class="field" id="search" placeholder="例：RSA、AES、ハッシュ、公開鍵">
+<div id="knowledgeResults"></div>
+</div>
+</section>
+
+<!-- 03 CRYPTOGRAPHY MAP -->
+
+<section class="section" id="map">
+<div class="sectionhead">
+<h2>03 / CRYPTOGRAPHY MAP</h2>
+<small>TECHNOLOGY RELATIONSHIPS</small>
+</div>
+
+<div class="panel">
+<h3>CRYPTOGRAPHIC STRUCTURE</h3>
+<p>各技術がどのようにつながっているかを示す概念マップです。</p>
+<div class="map">
+<div class="map-node"><strong>RSA</strong><span>公開鍵暗号</span></div>
+<div class="map-node"><strong>AES</strong><span>共通鍵暗号</span></div>
+<div class="map-node"><strong>HASH</strong><span>ハッシュ関数</span></div>
+<div class="map-node"><strong>SIGNATURE</strong><span>電子署名</span></div>
+<div class="map-node"><strong>HMAC</strong><span>メッセージ認証</span></div>
+<div class="map-node"><strong>ECDH</strong><span>鍵交換</span></div>
+<div class="map-node"><strong>ENCODING</strong><span>データ表現</span></div>
+<div class="map-node"><strong>CERTIFICATE</strong><span>公開鍵証明</span></div>
+</div>
+<div class="result">
+RSA署名 → HASHを利用して署名対象を処理。<br>
+AES-GCM → 暗号化と認証を組み合わせる。<br>
+HMAC → HASHと秘密鍵を組み合わせる。<br>
+ECDH → 共有秘密から鍵を導出し、AESなどで利用できる。<br>
+CERTIFICATE → 公開鍵と所有者情報などを結び付ける。
+</div>
+</div>
+</section>
+
+<!-- 04 RESEARCH HISTORY -->
+
+<section class="section" id="history">
+<div class="sectionhead">
+<h2>04 / RESEARCH HISTORY</h2>
+<small>LOCAL RESEARCH LOG</small>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<h3>NEW RESEARCH RECORD</h3>
+<p>実験した内容や発見したことを記録できます。</p>
+<input class="field" id="historyTitle" maxlength="80" placeholder="研究タイトル">
+<input class="field" id="historyDetail" maxlength="300" placeholder="実験内容・発見したこと">
+<button class="action primary" id="saveHistory">記録を保存</button>
+<div class="result" id="historyMessage">記録はこのブラウザ内に保存されます。</div>
+</div>
+
+<div class="panel">
+<h3>SAVED RECORDS</h3>
+<div id="historyList"></div>
+<button class="action" id="clearHistory">すべての記録を削除</button>
+</div>
+</div>
+</section>
+
+<!-- 05 MISSIONS -->
+
+<section class="section" id="missions">
+<div class="sectionhead">
+<h2>05 / RESEARCH MISSIONS</h2>
+<small>KNOWLEDGE CHALLENGE</small>
+</div>
+
+<div class="panel">
+<h3 id="questionTitle">MISSION 01 / 基礎知識</h3>
+<p id="question">AESはどのような暗号方式でしょうか？</p>
+<div id="options"></div>
+<div class="result" id="missionResult">正しいと思う答えを選択してください。</div>
+<button class="action" id="nextQuestion" hidden>次の問題へ →</button>
+</div>
+</section>
+
+<!-- 06 SYSTEM STATUS -->
+
+<section class="section" id="status">
+<div class="sectionhead">
+<h2>06 / SYSTEM STATUS</h2>
+<small>ENVIRONMENT MONITOR</small>
+</div>
+
+<div class="panel">
+<h3>TERMINAL INFORMATION</h3>
+<div class="statgrid">
+<div class="stat">
+<strong>08</strong>
+<span>RESEARCH DIVISIONS</span>
+</div>
+<div class="stat">
+<strong id="cryptoStatus">--</strong>
+<span>WEB CRYPTO API</span>
+</div>
+<div class="stat">
+<strong id="storageStatus">--</strong>
+<span>LOCAL STORAGE</span>
+</div>
+</div>
+<div class="result" id="systemInfo"></div>
+</div>
+</section>
+
+<section class="panel about">
+<h3>ABOUT KRYPTOS</h3>
+<p>
+KRYPTOSは、暗号・デジタル技術を学習・実験するための個人研究プロジェクトです。
+各ツールの処理は原則としてブラウザ内で実行されます。
+研究履歴はこのブラウザのローカルストレージに保存されます。
+</p>
+</section>
+
+</main>
+
+<footer class="foot">
+KRYPTOS · DIGITAL RESEARCH LABORATORY · EST. 2026
+</footer>
+
+<script>
+
+// KNOWLEDGE DATABASE
+
+const knowledge = [
+["RSA","公開鍵暗号","公開鍵と秘密鍵のペアを使う暗号方式。暗号化やデジタル署名に利用されます。"],
+["AES","共通鍵暗号","同じ秘密鍵を使って暗号化と復号を行う代表的な暗号方式です。"],
+["SHA-256","ハッシュ関数","入力データから256ビットのハッシュ値を生成します。"],
+["HASH","ハッシュ関数","データから固定長の値を計算する仕組みです。"],
+["HMAC","メッセージ認証","ハッシュ関数と秘密鍵を組み合わせて認証コードを作ります。"],
+["ECDH","鍵交換","楕円曲線暗号を利用して共有秘密を導出する方式です。"],
+["Base64","エンコーディング","バイナリデータを英数字などの文字列として表現します。暗号化ではありません。"],
+["UTF-8","文字コード","Unicode文字をバイト列として表現する方式です。"],
+["電子署名","デジタル署名","秘密鍵で署名し、公開鍵で署名の正当性を検証します。"],
+["電子証明書","PKI","公開鍵とその所有者などの情報を結び付ける証明書です。"],
+["AES-GCM","認証付き暗号","暗号化とデータの完全性確認を組み合わせた方式です。"],
+["公開鍵","公開鍵暗号","他者に公開できる鍵。秘密鍵と対になるものです。"],
+["秘密鍵","公開鍵暗号","本人だけが管理する必要がある鍵です。"]
+];
+
+const search = document.getElementById("search");
+const results = document.getElementById("knowledgeResults");
+
+function renderKnowledge(query="") {
+  results.innerHTML="";
+  const q=query.toLowerCase();
+
+  const found=knowledge.filter(item =>
+    item.join(" ").toLowerCase().includes(q)
+  );
+
+  if(!found.length) {
+    results.textContent="該当する情報はありません。";
+    return;
+  }
+
+  found.forEach(item=>{
+    const div=document.createElement("div");
+    div.className="knowledge-item";
+
+    const strong=document.createElement("strong");
+    strong.textContent=item[0];
+
+    const category=document.createElement("span");
+    category.textContent=" / "+item[1];
+
+    const p=document.createElement("p");
+    p.textContent=item[2];
+
+    div.append(strong,category,p);
+    results.appendChild(div);
+  });
+}
+
+search.addEventListener("input",()=>renderKnowledge(search.value));
+renderKnowledge();
+
+
+// RESEARCH HISTORY
+
+const HISTORY_KEY="kryptos_research_history_v1";
+
+function loadHistory() {
+  try {
+    const data=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  } catch {
+    return [];
+  }
+}
+
+function renderHistory() {
+  const list=document.getElementById("historyList");
+  list.replaceChildren();
+
+  const records=loadHistory();
+
+  if(!records.length) {
+    list.textContent="まだ研究記録はありません。";
+    return;
+  }
+
+  records.forEach((record,index)=>{
+    const item=document.createElement("div");
+    item.className="history-item";
+
+    const content=document.createElement("div");
+    const title=document.createElement("strong");
+    title.textContent=record.title;
+
+    const detail=document.createElement("small");
+    detail.textContent=record.detail+" · "+record.date;
+
+    content.append(title,detail);
+
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="削除";
+    del.addEventListener("click",()=>{
+      const updated=loadHistory();
+      updated.splice(index,1);
+      localStorage.setItem(HISTORY_KEY,JSON.stringify(updated));
+      renderHistory();
+    });
+
+    item.append(content,del);
+    list.appendChild(item);
+  });
+}
+
+document.getElementById("saveHistory").addEventListener("click",()=>{
+  const title=document.getElementById("historyTitle").value.trim();
+  const detail=document.getElementById("historyDetail").value.trim();
+  const message=document.getElementById("historyMessage");
+
+  if(!title || !detail) {
+    message.textContent="タイトルと内容を入力してください。";
+    return;
+  }
+
+  try {
+    const records=loadHistory();
+
+    records.unshift({
+      title,
+      detail,
+      date:new Date().toLocaleString("ja-JP")
+    });
+
+    localStorage.setItem(HISTORY_KEY,JSON.stringify(records));
+
+    document.getElementById("historyTitle").value="";
+    document.getElementById("historyDetail").value="";
+    message.textContent="研究記録を保存しました。";
+
+    renderHistory();
+  } catch(e) {
+    message.textContent="保存できませんでした。ブラウザの保存領域を確認してください。";
+  }
+});
+
+document.getElementById("clearHistory").addEventListener("click",()=>{
+  if(!confirm("すべての研究記録を削除しますか？")) return;
+
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+});
+
+renderHistory();
+
+
+// RESEARCH MISSIONS
+
+const questions=[
+{
+ q:"AESはどのような暗号方式でしょうか？",
+ a:["公開鍵暗号","共通鍵暗号","ハッシュ関数"],
+ correct:1,
+ explanation:"AESは共通鍵暗号です。同じ鍵を使って暗号化と復号を行います。"
+},
+{
+ q:"SHA-256の主な用途はどれでしょうか？",
+ a:["ハッシュ値の計算","ファイルの圧縮","文字コードの変換"],
+ correct:0,
+ explanation:"SHA-256はデータから256ビットのハッシュ値を計算する関数です。"
+},
+{
+ q:"電子署名の検証に使うのは通常どの鍵でしょうか？",
+ a:["署名者の公開鍵","署名者の秘密鍵","AESの共通鍵"],
+ correct:0,
+ explanation:"署名者の公開鍵を使って、電子署名の正当性を検証します。"
+},
+{
+ q:"Base64は何のための仕組みでしょうか？",
+ a:["暗号化","データの文字列表現","デジタル署名"],
+ correct:1,
+ explanation:"Base64はデータの表現方法です。秘密を守る暗号化ではありません。"
+},
+{
+ q:"ECDHの主な役割はどれでしょうか？",
+ a:["ハッシュ値の計算","鍵交換","電子証明書の発行"],
+ correct:1,
+ explanation:"ECDHは通信相手との共有秘密を導出する鍵交換方式です。"
+}
+];
+
+let questionIndex=0;
+let answered=false;
+
+function showQuestion() {
+  const q=questions[questionIndex];
+
+  document.getElementById("questionTitle").textContent=
+    "MISSION "+String(questionIndex+1).padStart(2,"0")+" / KNOWLEDGE CHALLENGE";
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("missionResult").textContent=
+    "正しいと思う答えを選択してください。";
+
+  document.getElementById("nextQuestion").hidden=true;
+
+  const options=document.getElementById("options");
+  options.replaceChildren();
+
+  answered=false;
+
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="mission-option";
+    button.textContent=answer;
+
+    button.addEventListener("click",()=>{
+      if(answered)return;
+      answered=true;
+
+      const result=document.getElementById("missionResult");
+
+      if(index===q.correct) {
+        result.textContent="正解！ "+q.explanation;
+      } else {
+        result.textContent="不正解。正解は「"+q.a[q.correct]+"」。 "+q.explanation;
+      }
+
+      options.querySelectorAll("button").forEach(b=>b.disabled=true);
+
+      document.getElementById("nextQuestion").hidden=false;
+    });
+
+    options.appendChild(button);
+  });
+}
+
+document.getElementById("nextQuestion").addEventListener("click",()=>{
+  questionIndex=(questionIndex+1)%questions.length;
+  showQuestion();
+});
+
+showQuestion();
+
+
+// SYSTEM STATUS
+
+const cryptoOK=!!(window.isSecureContext && window.crypto && window.crypto.subtle);
+
+document.getElementById("cryptoStatus").textContent=
+  cryptoOK?"READY":"LIMITED";
+
+let storageOK=false;
+
+try {
+  const key="kryptos_test";
+  localStorage.setItem(key,"1");
+  localStorage.removeItem(key);
+  storageOK=true;
+} catch(e) {}
+
+document.getElementById("storageStatus").textContent=
+  storageOK?"READY":"LIMITED";
+
+document.getElementById("systemInfo").textContent=
+  "BROWSER: "+navigator.userAgent.split(" ").slice(-2).join(" ")+"\n"+
+  "SECURE CONTEXT: "+(window.isSecureContext?"YES":"NO")+"\n"+
+  "WEB CRYPTO API: "+(cryptoOK?"AVAILABLE":"UNAVAILABLE")+"\n"+
+  "LOCAL STORAGE: "+(storageOK?"AVAILABLE":"UNAVAILABLE")+"\n"+
+  "TERMINAL: OPERATIONAL";
+
+</script>
+
+</body>
+</html>
